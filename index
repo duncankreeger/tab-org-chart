@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAB Organisation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* TAB Brand Colors */
+            --tab-orange: #DD5115;
+            --tab-orange-dark: #9B3000;
+            --tab-orange-light: #FF6B2C;
+            --navy: #262632;
+            --navy-dark: #1A1A27;
+            --purple: #494C73;
+            --nude: #EFEBE4;
+            --light-grey: #E8E8EA;
+            --mid-grey: #7D7D7D;
+            --white: #FFFFFF;
+            --success: #87BC71;
+            --danger: #DC3545;
+            --new-badge: #ABC944;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--nude);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        /* ============ HEADER ============ */
+        .header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--tab-orange);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .logo h1 {
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .logo h1 span {
+            color: var(--tab-orange);
+        }
+
+        .logo-tagline {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.5);
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: var(--white);
+            padding: 10px 14px 10px 38px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            width: 220px;
+            font-family: 'Open Sans', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            background: rgba(255,255,255,0.12);
+            border-color: var(--tab-orange);
+        }
+
+        .search-box input::placeholder { color: rgba(255,255,255,0.4); }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.4);
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: var(--white);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Open Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.25);
+        }
+
+        .btn-primary {
+            background: var(--tab-orange);
+            border-color: var(--tab-orange);
+        }
+
+        .btn-primary:hover {
+            background: var(--tab-orange-light);
+            border-color: var(--tab-orange-light);
+        }
+
+        /* ============ TABS ============ */
+        .tabs {
+            display: flex;
+            background: var(--white);
+            border-bottom: 1px solid var(--light-grey);
+            padding: 0 24px;
+        }
+
+        .tab {
+            padding: 16px 24px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--mid-grey);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab:hover { color: var(--navy); }
+
+        .tab.active {
+            color: var(--tab-orange);
+            border-bottom-color: var(--tab-orange);
+        }
+
+        /* ============ TOOLBAR ============ */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: var(--white);
+            border-bottom: 1px solid var(--light-grey);
+        }
+
+        .toolbar-left, .toolbar-right {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .toolbar-btn {
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Open Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid var(--light-grey);
+            background: var(--white);
+            color: var(--navy);
+        }
+
+        .toolbar-btn:hover {
+            background: var(--light-grey);
+        }
+
+        .toolbar-btn-primary {
+            background: var(--tab-orange);
+            border-color: var(--tab-orange);
+            color: var(--white);
+        }
+
+        .toolbar-btn-primary:hover {
+            background: var(--tab-orange-dark);
+        }
+
+        .zoom-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--light-grey);
+            padding: 4px;
+            border-radius: 8px;
+        }
+
+        .zoom-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--white);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .zoom-btn:hover { background: var(--nude); }
+
+        .zoom-level {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--navy);
+            min-width: 45px;
+            text-align: center;
+        }
+
+        /* ============ STATS BAR ============ */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            padding: 20px;
+            background: var(--white);
+            border-bottom: 1px solid var(--light-grey);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .stat-value.orange { color: var(--tab-orange); }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--mid-grey);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        /* ============ MAIN CONTENT ============ */
+        .main {
+            padding: 30px;
+            overflow: auto;
+            min-height: calc(100vh - 250px);
+        }
+
+        /* ============ ORG CHART ============ */
+        .org-chart-container {
+            overflow: auto;
+            padding: 20px;
+        }
+
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: fit-content;
+            transform-origin: top center;
+            transition: transform 0.3s ease;
+        }
+
+        .level {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        /* Vertical line from parent */
+        .level::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            width: 2px;
+            height: 30px;
+            background: var(--mid-grey);
+        }
+
+        .level:first-child::before { display: none; }
+
+        .level-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .level-group-header {
+            font-size: 0.7rem;
+            color: var(--mid-grey);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            background: var(--white);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            border: 1px solid var(--light-grey);
+        }
+
+        .level-group-cards {
+            display: flex;
+            gap: 20px;
+            position: relative;
+        }
+
+        /* Horizontal line connecting siblings */
+        .level-group-cards::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: var(--mid-grey);
+        }
+
+        .level-group-cards.single::before { display: none; }
+
+        /* ============ ORG CARD ============ */
+        .org-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 200px;
+            max-width: 220px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .org-card::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            width: 2px;
+            height: 15px;
+            background: var(--mid-grey);
+        }
+
+        .level:first-child .org-card::before { display: none; }
+
+        .org-card:hover {
+            border-color: var(--tab-orange);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(221, 81, 21, 0.15);
+        }
+
+        .org-card.ceo {
+            background: linear-gradient(135deg, var(--tab-orange) 0%, var(--tab-orange-dark) 100%);
+            border: none;
+            min-width: 240px;
+            color: var(--white);
+        }
+
+        .org-card.ceo .card-name,
+        .org-card.ceo .card-title,
+        .org-card.ceo .card-nickname {
+            color: var(--white);
+        }
+
+        .org-card.ceo .card-title {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .org-card.ceo .card-nickname {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .org-card.ceo:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(155, 48, 0, 0.3);
+        }
+
+        .card-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 0 auto 12px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--light-grey);
+        }
+
+        .org-card.ceo .card-avatar {
+            background: var(--white);
+            color: var(--tab-orange);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .card-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tenure-badge {
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2px 6px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .tenure-badge.gold { color: #D4AF37; }
+        .tenure-badge.silver { color: #A0A0A0; }
+        .tenure-badge.bronze { color: #CD7F32; }
+
+        .card-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+            color: var(--navy);
+        }
+
+        .card-nickname {
+            font-size: 0.7rem;
+            color: var(--tab-orange);
+            font-style: italic;
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-size: 0.75rem;
+            color: var(--mid-grey);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .card-tags {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 0.55rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .tag-board {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .tag-founder {
+            background: var(--tab-orange);
+            color: var(--white);
+        }
+
+        .tag-new {
+            background: var(--new-badge);
+            color: var(--white);
+        }
+
+        .tag-hiring {
+            background: var(--purple);
+            color: var(--white);
+        }
+
+        .expand-btn {
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--navy);
+            color: var(--white);
+            border: 2px solid var(--white);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 0.65rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            transition: all 0.2s;
+        }
+
+        .expand-btn:hover {
+            background: var(--tab-orange);
+        }
+
+        .expand-btn.expanded {
+            transform: translateX(-50%) rotate(180deg);
+        }
+
+        /* ============ DIRECT REPORTS ============ */
+        .direct-reports {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .direct-reports.visible { display: flex; }
+
+        .direct-reports::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            width: 2px;
+            height: 20px;
+            background: var(--mid-grey);
+        }
+
+        .reports-label {
+            font-size: 0.65rem;
+            color: var(--mid-grey);
+            margin-bottom: 15px;
+            background: var(--white);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            border: 1px solid var(--light-grey);
+        }
+
+        .reports-grid {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            position: relative;
+        }
+
+        .reports-grid::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 30px;
+            right: 30px;
+            height: 2px;
+            background: var(--mid-grey);
+        }
+
+        .report-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 14px;
+            min-width: 150px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid var(--light-grey);
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .report-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            width: 2px;
+            height: 10px;
+            background: var(--mid-grey);
+        }
+
+        .report-card:hover {
+            border-color: var(--tab-orange);
+            transform: translateY(-2px);
+        }
+
+        .report-card .card-avatar {
+            width: 44px;
+            height: 44px;
+            font-size: 0.85rem;
+            border-width: 2px;
+        }
+
+        .report-card .card-name { font-size: 0.8rem; }
+        .report-card .card-title { font-size: 0.65rem; margin-bottom: 0; }
+
+        /* ============ DATA MANAGER VIEW ============ */
+        .data-table-container {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .data-table {
+            width: 100%;
+        }
+
+        .data-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        .data-table th {
+            background: var(--navy);
+            color: var(--white);
+            padding: 14px 12px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            transition: background 0.2s;
+        }
+
+        .data-table th:hover {
+            background: var(--navy-dark);
+        }
+
+        .data-table th.sortable::after {
+            content: '↕';
+            margin-left: 6px;
+            opacity: 0.4;
+            font-size: 0.65rem;
+        }
+
+        .data-table th.sort-asc::after {
+            content: '↑';
+            opacity: 1;
+        }
+
+        .data-table th.sort-desc::after {
+            content: '↓';
+            opacity: 1;
+        }
+
+        .tier-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .tier-1 { background: var(--tab-orange); }
+        .tier-2 { background: var(--purple); }
+        .tier-3 { background: var(--navy); }
+        .tier-4 { background: var(--mid-grey); }
+        .tier-5 { background: #A0A0A0; }
+
+        .reports-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .reports-count.has-reports {
+            color: var(--tab-orange);
+        }
+
+        .completeness-bar {
+            width: 60px;
+            height: 6px;
+            background: var(--light-grey);
+            border-radius: 3px;
+            overflow: hidden;
+            display: inline-block;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .completeness-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+
+        .completeness-fill.low { background: var(--danger); }
+        .completeness-fill.medium { background: #F5A623; }
+        .completeness-fill.high { background: var(--success); }
+
+        .bulk-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--tab-orange);
+        }
+
+        .bulk-actions {
+            display: none;
+            padding: 12px 16px;
+            background: var(--tab-orange);
+            color: var(--white);
+            align-items: center;
+            gap: 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .bulk-actions.visible {
+            display: flex;
+        }
+
+        .bulk-actions button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: var(--white);
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .bulk-actions button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .data-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--light-grey);
+            vertical-align: middle;
+        }
+
+        .data-table tr:hover {
+            background: var(--nude);
+        }
+
+        .row-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-dot.complete { background: var(--success); }
+        .status-dot.incomplete { background: var(--danger); }
+
+        .action-btns {
+            display: flex;
+            gap: 6px;
+        }
+
+        .action-btn {
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .action-btn-edit {
+            background: rgba(73, 76, 115, 0.1);
+            color: var(--purple);
+        }
+
+        .action-btn-delete {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+        }
+
+        .action-btn:hover { opacity: 0.8; }
+
+        .missing-text {
+            color: var(--danger);
+            font-size: 0.7rem;
+        }
+
+        .check-mark {
+            color: var(--success);
+        }
+
+        /* ============ DIRECTORY VIEW ============ */
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .directory-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .directory-card:hover {
+            border-color: var(--tab-orange);
+            transform: translateY(-2px);
+        }
+
+        .directory-card .card-avatar {
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        .directory-card-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .directory-card-info .card-name {
+            margin-bottom: 4px;
+        }
+
+        .directory-card-info .card-dept {
+            font-size: 0.7rem;
+            color: var(--tab-orange);
+            font-weight: 600;
+        }
+
+        /* ============ PROFILE PANEL ============ */
+        .profile-panel {
+            position: fixed;
+            top: 0;
+            right: -480px;
+            width: 480px;
+            height: 100vh;
+            background: var(--white);
+            box-shadow: -10px 0 40px rgba(0,0,0,0.12);
+            z-index: 200;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .profile-panel.open { right: 0; }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: var(--white);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+
+        .profile-close:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--tab-orange);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 2rem;
+            margin: 0 auto 15px;
+            border: 4px solid rgba(255,255,255,0.2);
+            overflow: hidden;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-nickname {
+            color: var(--tab-orange);
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .profile-title {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+        }
+
+        .profile-body {
+            padding: 25px;
+        }
+
+        .profile-section {
+            margin-bottom: 25px;
+        }
+
+        .profile-section h3 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--mid-grey);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--light-grey);
+            font-weight: 700;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--nude);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .info-content { flex: 1; }
+        .info-label { font-size: 0.65rem; color: var(--mid-grey); font-weight: 600; }
+        .info-value { font-size: 0.9rem; font-weight: 600; color: var(--navy); }
+
+        .profile-org-position {
+            background: var(--nude);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .org-chain {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chain-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            background: var(--white);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .chain-item:hover {
+            border-color: var(--tab-orange);
+        }
+
+        .chain-item.current {
+            border-color: var(--tab-orange);
+            background: linear-gradient(135deg, rgba(221, 81, 21, 0.05) 0%, rgba(221, 81, 21, 0.1) 100%);
+        }
+
+        .chain-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .chain-info { flex: 1; }
+        .chain-name { font-weight: 700; font-size: 0.85rem; color: var(--navy); }
+        .chain-title { font-size: 0.7rem; color: var(--mid-grey); }
+        .chain-arrow { color: var(--mid-grey); font-size: 0.8rem; }
+
+        .profile-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .profile-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .profile-btn-primary {
+            background: var(--tab-orange);
+            color: var(--white);
+            border: none;
+        }
+
+        .profile-btn-primary:hover {
+            background: var(--tab-orange-dark);
+        }
+
+        .profile-btn-secondary {
+            background: var(--white);
+            color: var(--navy);
+            border: 2px solid var(--light-grey);
+        }
+
+        .profile-btn-secondary:hover {
+            border-color: var(--navy);
+        }
+
+        /* ============ MODAL ============ */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 26, 39, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.open { display: flex; }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--light-grey);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .modal-close {
+            background: var(--nude);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--mid-grey);
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--light-grey);
+            color: var(--navy);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--mid-grey);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 14px;
+            border: 2px solid var(--light-grey);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-family: 'Open Sans', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--tab-orange);
+        }
+
+        .modal-footer {
+            padding: 24px;
+            border-top: 1px solid var(--light-grey);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        /* ============ OVERLAY ============ */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 26, 39, 0.5);
+            z-index: 150;
+            display: none;
+            backdrop-filter: blur(2px);
+        }
+
+        .overlay.visible { display: block; }
+
+        /* ============ VIEWS ============ */
+        .view { display: none; }
+        .view.active { display: block; }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .main { padding: 15px; }
+
+            .profile-panel {
+                width: 100%;
+                right: -100%;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+
+            .stats-bar {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">TAB</div>
+            <div>
+                <h1>TAB <span>Organisation</span></h1>
+                <div class="logo-tagline">TRUST. TRANSPARENCY</div>
+            </div>
+        </div>
+        <div class="header-controls">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search people..." id="searchInput">
+            </div>
+            <button class="btn" onclick="exportData()">📥 Export</button>
+            <button class="btn" onclick="document.getElementById('importFile').click()">📤 Import</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+        </div>
+    </header>
+
+    <div class="tabs">
+        <div class="tab active" onclick="switchView('chart')">📊 Org Chart</div>
+        <div class="tab" onclick="switchView('spreadsheet')">📋 Data Manager</div>
+        <div class="tab" onclick="switchView('directory')">👥 Directory</div>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat">
+            <div class="stat-value" id="totalCount">0</div>
+            <div class="stat-label">Team Members</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value" id="deptCount">0</div>
+            <div class="stat-label">Departments</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value orange" id="avgTenure">0</div>
+            <div class="stat-label">Avg Tenure (Years)</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value" id="newJoiners">0</div>
+            <div class="stat-label">New Joiners (&lt;6mo)</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value" id="openRoles">0</div>
+            <div class="stat-label">Open Roles</div>
+        </div>
+    </div>
+
+    <!-- ============ ORG CHART VIEW ============ -->
+    <main class="main view active" id="chartView">
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <button class="toolbar-btn" onclick="expandAll()">➕ Expand All</button>
+                <button class="toolbar-btn" onclick="collapseAll()">➖ Collapse All</button>
+            </div>
+            <div class="toolbar-right">
+                <div class="zoom-controls">
+                    <button class="zoom-btn" onclick="zoomOut()">−</button>
+                    <span class="zoom-level" id="zoomLevel">100%</span>
+                    <button class="zoom-btn" onclick="zoomIn()">+</button>
+                    <button class="zoom-btn" onclick="resetZoom()">⟲</button>
+                </div>
+            </div>
+        </div>
+        <div class="org-chart-container" id="orgChartContainer">
+            <div class="org-chart" id="orgChart"></div>
+        </div>
+    </main>
+
+    <!-- ============ DATA MANAGER VIEW ============ -->
+    <main class="main view" id="spreadsheetView">
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <button class="toolbar-btn toolbar-btn-primary" onclick="openAddModal()">➕ Add Person</button>
+                <button class="toolbar-btn toolbar-btn-primary" onclick="openAddModal(true)">📌 Add Open Role</button>
+                <div class="filter-group">
+                    <select id="filterDept" onchange="filterTable()" class="toolbar-btn">
+                        <option value="">All Departments</option>
+                    </select>
+                    <select id="filterTier" onchange="filterTable()" class="toolbar-btn">
+                        <option value="">All Tiers</option>
+                        <option value="1">Tier 1 (CEO)</option>
+                        <option value="2">Tier 2 (C-Suite/Heads)</option>
+                        <option value="3">Tier 3 (Managers)</option>
+                        <option value="4">Tier 4 (Senior)</option>
+                        <option value="5">Tier 5 (Individual)</option>
+                    </select>
+                    <select id="filterManager" onchange="filterTable()" class="toolbar-btn">
+                        <option value="">All Managers</option>
+                    </select>
+                    <select id="filterStatus" onchange="filterTable()" class="toolbar-btn">
+                        <option value="">All Status</option>
+                        <option value="complete">Complete Profiles</option>
+                        <option value="incomplete">Incomplete</option>
+                        <option value="new">New Joiners</option>
+                        <option value="hiring">Open Positions</option>
+                    </select>
+                </div>
+            </div>
+            <div class="toolbar-right">
+                <button class="toolbar-btn" onclick="highlightMissing()">🔍 Highlight Missing</button>
+                <button class="toolbar-btn" onclick="exportCSV()">📥 Export CSV</button>
+            </div>
+        </div>
+        <div class="bulk-actions" id="bulkActions">
+            <span><span id="selectedCount">0</span> selected</span>
+            <button onclick="bulkEditDept()">📁 Change Department</button>
+            <button onclick="bulkEditManager()">👤 Change Manager</button>
+            <button onclick="clearSelection()">✕ Clear Selection</button>
+        </div>
+        <div class="data-table-container">
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:40px;cursor:default"><input type="checkbox" class="bulk-checkbox" id="selectAll" onchange="toggleSelectAll()"></th>
+                            <th style="width:50px;cursor:default"></th>
+                            <th class="sortable" data-sort="name" onclick="sortTable('name')">Name</th>
+                            <th class="sortable" data-sort="title" onclick="sortTable('title')">Title</th>
+                            <th class="sortable" data-sort="department" onclick="sortTable('department')">Department</th>
+                            <th class="sortable" data-sort="tier" onclick="sortTable('tier')" style="width:70px">Tier</th>
+                            <th class="sortable" data-sort="reportsTo" onclick="sortTable('reportsTo')">Reports To</th>
+                            <th class="sortable" data-sort="reports" onclick="sortTable('reports')" style="width:90px">Direct Reports</th>
+                            <th class="sortable" data-sort="joined" onclick="sortTable('joined')">Joined</th>
+                            <th class="sortable" data-sort="status" onclick="sortTable('status')" style="width:120px">Completeness</th>
+                            <th style="cursor:default">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============ DIRECTORY VIEW ============ -->
+    <main class="main view" id="directoryView">
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <select id="filterDeptDir" onchange="filterDirectory()" class="toolbar-btn">
+                    <option value="">All Departments</option>
+                </select>
+                <button class="toolbar-btn" id="sortBtn" onclick="toggleSort()">🔤 A-Z</button>
+            </div>
+        </div>
+        <div class="directory-grid" id="directoryGrid"></div>
+    </main>
+
+    <!-- ============ PROFILE PANEL ============ -->
+    <div class="profile-panel" id="profilePanel">
+        <div class="profile-header">
+            <button class="profile-close" onclick="closeProfile()">×</button>
+            <div class="profile-avatar" id="profileAvatar">DK</div>
+            <div class="profile-name" id="profileName">Duncan Kreeger</div>
+            <div class="profile-nickname" id="profileNickname">"The Captain"</div>
+            <div class="profile-title" id="profileTitle">Chief Executive Officer</div>
+        </div>
+        <div class="profile-body">
+            <div class="profile-section">
+                <h3>Details</h3>
+                <div class="profile-info">
+                    <div class="info-row">
+                        <div class="info-icon">🏢</div>
+                        <div class="info-content">
+                            <div class="info-label">Department</div>
+                            <div class="info-value" id="profileDept">Executive</div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-icon">📅</div>
+                        <div class="info-content">
+                            <div class="info-label">Joined TAB</div>
+                            <div class="info-value" id="profileJoined">October 2018</div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-icon">⭐</div>
+                        <div class="info-content">
+                            <div class="info-label">Tenure</div>
+                            <div class="info-value" id="profileTenure">7 years</div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-icon">👥</div>
+                        <div class="info-content">
+                            <div class="info-label">Direct Reports</div>
+                            <div class="info-value" id="profileReports">8 people</div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-icon">📧</div>
+                        <div class="info-content">
+                            <div class="info-label">Email</div>
+                            <div class="info-value" id="profileEmail">—</div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-icon">💬</div>
+                        <div class="info-content">
+                            <div class="info-label">Ask me about</div>
+                            <div class="info-value" id="profileAskMe">Property finance</div>
+                        </div>
+                    </div>
+                    <div class="info-row" id="profileFunFactRow" style="display:none">
+                        <div class="info-icon">🎉</div>
+                        <div class="info-content">
+                            <div class="info-label">Fun Fact</div>
+                            <div class="info-value" id="profileFunFact"></div>
+                        </div>
+                    </div>
+                    <div class="info-row" id="profileSkillsRow" style="display:none">
+                        <div class="info-icon">🛠️</div>
+                        <div class="info-content">
+                            <div class="info-label">Skills</div>
+                            <div class="info-value" id="profileSkills"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h3>Position in Organisation</h3>
+                <div class="profile-org-position">
+                    <div class="org-chain" id="orgChain"></div>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <a href="#" class="profile-btn profile-btn-primary" id="profileLinkedIn" target="_blank">🔗 LinkedIn</a>
+                <button class="profile-btn profile-btn-secondary" onclick="editCurrentPerson()">✏️ Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeProfile()"></div>
+
+    <!-- ============ ADD/EDIT MODAL ============ -->
+    <div class="modal" id="personModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Person</h2>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>First Name *</label>
+                        <input type="text" id="formFirstName" placeholder="e.g. Duncan">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name *</label>
+                        <input type="text" id="formLastName" placeholder="e.g. Kreeger">
+                    </div>
+                    <div class="form-group">
+                        <label>Job Title *</label>
+                        <input type="text" id="formTitle" placeholder="e.g. Chief Executive Officer">
+                    </div>
+                    <div class="form-group">
+                        <label>Department *</label>
+                        <select id="formDept">
+                            <option value="Executive">Executive</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Sales">Sales</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Underwriting">Underwriting</option>
+                            <option value="Portfolio & Recoveries">Portfolio & Recoveries</option>
+                            <option value="Investor Relations">Investor Relations</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Risk">Risk</option>
+                            <option value="Compliance">Compliance</option>
+                            <option value="HR">HR</option>
+                            <option value="Operations">Operations</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Reports To</label>
+                        <select id="formReportsTo"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Joined Date</label>
+                        <input type="text" id="formJoined" placeholder="e.g. October 2018">
+                    </div>
+                    <div class="form-group">
+                        <label>Nickname</label>
+                        <input type="text" id="formNickname" placeholder="e.g. The Captain">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="formEmail" placeholder="e.g. duncan@tab.co.uk">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>LinkedIn URL</label>
+                        <input type="url" id="formLinkedIn" placeholder="https://linkedin.com/in/...">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Photo URL</label>
+                        <input type="url" id="formPhoto" placeholder="https://... (or paste LinkedIn URL above to auto-fetch)">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Ask Me About</label>
+                        <input type="text" id="formAskMe" placeholder="Topics, interests, expertise...">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Skills / Certifications</label>
+                        <input type="text" id="formSkills" placeholder="e.g. CeMAP, LIBF, Excel wizard">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Fun Fact</label>
+                        <input type="text" id="formFunFact" placeholder="e.g. Once met the Queen">
+                    </div>
+                    <div class="form-group">
+                        <label>Birthday</label>
+                        <input type="text" id="formBirthday" placeholder="e.g. 15 March">
+                    </div>
+                    <div class="form-group">
+                        <label>Work Anniversary</label>
+                        <input type="text" id="formAnniversary" placeholder="Auto-calculated from join date">
+                    </div>
+                    <div class="form-group">
+                        <label>Board Member</label>
+                        <select id="formBoard">
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Founder</label>
+                        <select id="formFounder">
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Open Position (Hiring)</label>
+                        <select id="formHiring">
+                            <option value="no">No - Filled Role</option>
+                            <option value="yes">Yes - We're Hiring</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="toolbar-btn" onclick="closeModal()">Cancel</button>
+                <button class="toolbar-btn toolbar-btn-primary" onclick="savePerson()">Save Person</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ DATA ============
+        // 40 Team Members across 9 Departments - Corrected from original org chart
+        let people = {
+            // ===== EXECUTIVE (3) =====
+            'duncan-kreeger': { id: 'duncan-kreeger', firstName: 'Duncan', lastName: 'Kreeger', name: 'Duncan Kreeger', initials: 'DK', nickname: 'The Captain', title: 'Chief Executive Officer', department: 'Executive', joined: 'October 2018', tenure: 7, reportsTo: null, linkedin: 'https://linkedin.com/in/duncankreeger', photo: '', email: 'duncan@tab.co.uk', askMe: 'Property finance, entrepreneurship, West Ham', skills: '', funFact: '', birthday: '', isBoard: true, isFounder: true, isHiring: false },
+            'stephen-wasserman': { id: 'stephen-wasserman', firstName: 'Stephen', lastName: 'Wasserman', name: 'Stephen Wasserman', initials: 'SW', nickname: 'The Orchestrator', title: 'Chief Operating Officer', department: 'Executive', joined: 'October 2022', tenure: 3, reportsTo: 'duncan-kreeger', linkedin: '', photo: '', email: '', askMe: 'Process optimization, scaling operations', skills: '', funFact: '', birthday: '', isBoard: true, isFounder: false, isHiring: false },
+            'lynn-mchale': { id: 'lynn-mchale', firstName: 'Lynn', lastName: 'McHale', name: 'Lynn McHale', initials: 'LM', nickname: 'The Gatekeeper', title: 'EA to CEO', department: 'Executive', joined: '', tenure: 0, reportsTo: 'duncan-kreeger', linkedin: '', photo: '', email: '', askMe: 'Executive scheduling, meeting coordination', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+
+            // ===== FINANCE (5) =====
+            'nick-robinson': { id: 'nick-robinson', firstName: 'Nick', lastName: 'Robinson', name: 'Nick Robinson', initials: 'NR', nickname: 'The Strategist', title: 'Chief Financial Officer', department: 'Finance', joined: '', tenure: 0, reportsTo: 'duncan-kreeger', linkedin: '', photo: '', email: '', askMe: 'Financial strategy, planning, forecasting', skills: '', funFact: '', birthday: '', isBoard: true, isFounder: false, isHiring: false },
+            'imogen-paradise': { id: 'imogen-paradise', firstName: 'Imogen', lastName: 'Paradise', name: 'Imogen Paradise', initials: 'IP', nickname: 'The Controller', title: 'Head of Finance', department: 'Finance', joined: 'February 2021', tenure: 4, reportsTo: 'nick-robinson', linkedin: '', photo: '', email: '', askMe: 'Management accounts, team building', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'hannah-findlater': { id: 'hannah-findlater', firstName: 'Hannah', lastName: 'Findlater', name: 'Hannah Findlater', initials: 'HF', nickname: 'The Connector', title: 'Funding Manager - Funding Facilities', department: 'Finance', joined: 'December 2020', tenure: 5, reportsTo: 'imogen-paradise', linkedin: '', photo: '', email: '', askMe: 'Funding facilities, lender relationships', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'tahrim-rashid': { id: 'tahrim-rashid', firstName: 'Tahrim', lastName: 'Rashid', name: 'Tahrim Rashid', initials: 'TR', nickname: 'Meticulous', title: 'Financial Accountant', department: 'Finance', joined: '', tenure: 0, reportsTo: 'imogen-paradise', linkedin: '', photo: '', email: '', askMe: 'Financial records, month-end close', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'ben-deutrom': { id: 'ben-deutrom', firstName: 'Ben', lastName: 'Deutrom', name: 'Ben Deutrom', initials: 'BD', nickname: 'Reliable', title: 'Financial Operations Admin', department: 'Finance', joined: '', tenure: 0, reportsTo: 'imogen-paradise', linkedin: '', photo: '', email: '', askMe: 'Financial admin, data processing', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+
+            // ===== INVESTOR RELATIONS (3) =====
+            'samuel-leach': { id: 'samuel-leach', firstName: 'Samuel', lastName: 'Leach', name: 'Samuel Leach', initials: 'SL', nickname: 'The Communicator', title: 'Head of Investor Relations', department: 'Investor Relations', joined: '2021', tenure: 4, reportsTo: 'duncan-kreeger', linkedin: '', photo: '', email: '', askMe: 'Investor communications, capital raising', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'kelly-ifrah': { id: 'kelly-ifrah', firstName: 'Kelly', lastName: 'Ifrah', name: 'Kelly Ifrah', initials: 'KI', nickname: 'The Multitasker', title: 'Office Manager & Investor Relations', department: 'Investor Relations', joined: '', tenure: 0, reportsTo: 'samuel-leach', linkedin: '', photo: '', email: '', askMe: 'Office operations, investor documentation', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'logan-hendry': { id: 'logan-hendry', firstName: 'Logan', lastName: 'Hendry', name: 'Logan Hendry', initials: 'LH', nickname: 'Organized', title: 'Investor Relations Admin', department: 'Investor Relations', joined: '', tenure: 0, reportsTo: 'samuel-leach', linkedin: '', photo: '', email: '', askMe: 'Investor data, report preparation', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+
+            // ===== MARKETING (3) =====
+            'charlene-nayler': { id: 'charlene-nayler', firstName: 'Charlene', lastName: 'Nayler', name: 'Charlene Nayler', initials: 'CN', nickname: 'The Creative', title: 'Marketing Manager', department: 'Marketing', joined: '2022', tenure: 3, reportsTo: 'duncan-kreeger', linkedin: '', photo: '', email: '', askMe: 'Brand strategy, content marketing', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'charlie-fallon': { id: 'charlie-fallon', firstName: 'Charlie', lastName: 'Fallon', name: 'Charlie Fallon', initials: 'CF', nickname: 'The Designer', title: 'Marketing & Graphic Design Assistant', department: 'Marketing', joined: '', tenure: 0, reportsTo: 'charlene-nayler', linkedin: '', photo: '', email: '', askMe: 'Graphic design, visual assets', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'open-marketing': { id: 'open-marketing', firstName: 'TBC', lastName: '', name: 'TBC', initials: '?', nickname: 'Trendy', title: 'Social Media Intern', department: 'Marketing', joined: '', tenure: 0, reportsTo: 'charlene-nayler', linkedin: '', photo: '', email: '', askMe: '', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: true },
+
+            // ===== TECHNOLOGY (4) =====
+            'mark-gillis': { id: 'mark-gillis', firstName: 'Mark', lastName: 'Gillis', name: 'Mark Gillis', initials: 'MG', nickname: 'The Innovator', title: 'Technology Director', department: 'Technology', joined: 'July 2022', tenure: 3, reportsTo: 'duncan-kreeger', linkedin: '', photo: '', email: '', askMe: 'System architecture, fintech, football', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'kevin-pinto': { id: 'kevin-pinto', firstName: 'Kevin', lastName: 'Pinto', name: 'Kevin Pinto', initials: 'KP', nickname: 'The Architect', title: 'Principal Software Engineer', department: 'Technology', joined: '2020', tenure: 5, reportsTo: 'mark-gillis', linkedin: '', photo: '', email: '', askMe: 'System design, technical leadership', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'yash-patel': { id: 'yash-patel', firstName: 'Yash', lastName: 'Patel', name: 'Yash Patel', initials: 'YP', nickname: 'Analytical', title: 'Business Analyst', department: 'Technology', joined: '', tenure: 0, reportsTo: 'mark-gillis', linkedin: '', photo: '', email: '', askMe: 'Requirements, process analysis', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'sagar-bharadia': { id: 'sagar-bharadia', firstName: 'Sagar', lastName: 'Bharadia', name: 'Sagar Bharadia', initials: 'SB', nickname: 'The Builder', title: 'Senior Software Engineer', department: 'Technology', joined: '', tenure: 0, reportsTo: 'kevin-pinto', linkedin: '', photo: '', email: '', askMe: 'Feature development, code reviews', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+
+            // ===== UNDERWRITING (8) =====
+            'rikesh-saujani': { id: 'rikesh-saujani', firstName: 'Rikesh', lastName: 'Saujani', name: 'Rikesh Saujani', initials: 'RS', nickname: 'The Guardian', title: 'Chief Credit Officer', department: 'Underwriting', joined: 'July 2020', tenure: 5, reportsTo: 'duncan-kreeger', linkedin: '', photo: '', email: '', askMe: 'Credit policy, risk appetite', skills: '', funFact: '', birthday: '', isBoard: true, isFounder: false, isHiring: false },
+            'fran-kindrat': { id: 'fran-kindrat', firstName: 'Fran', lastName: 'Kindrat', name: 'Fran Kindrat', initials: 'FK', nickname: 'The Decisive', title: 'Head of Underwriting', department: 'Underwriting', joined: 'November 2019', tenure: 6, reportsTo: 'rikesh-saujani', linkedin: '', photo: '', email: '', askMe: 'Deal approvals, underwriting operations', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'barry-richardson': { id: 'barry-richardson', firstName: 'Barry', lastName: 'Richardson', name: 'Barry Richardson', initials: 'BR', nickname: 'Thorough', title: 'Underwriting Manager', department: 'Underwriting', joined: 'November 2020', tenure: 5, reportsTo: 'fran-kindrat', linkedin: '', photo: '', email: '', askMe: 'Deal assessment, team coordination', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'chioma-amakulo': { id: 'chioma-amakulo', firstName: 'Chioma', lastName: 'Amakulo', name: 'Chioma Amakulo', initials: 'CA', nickname: 'Diligent', title: 'Underwriting Manager', department: 'Underwriting', joined: '', tenure: 0, reportsTo: 'fran-kindrat', linkedin: '', photo: '', email: '', askMe: 'Deal assessment, underwriter mentoring', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'waheeb-husaini': { id: 'waheeb-husaini', firstName: 'Waheeb', lastName: 'Husaini', name: 'Waheeb Husaini', initials: 'WH', nickname: 'Precise', title: 'Underwriter', department: 'Underwriting', joined: '', tenure: 0, reportsTo: 'barry-richardson', linkedin: '', photo: '', email: '', askMe: 'Loan assessment, due diligence', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'justice-marima': { id: 'justice-marima', firstName: 'Justice', lastName: 'Marima', name: 'Justice Marima', initials: 'JM', nickname: 'Methodical', title: 'Underwriter', department: 'Underwriting', joined: '', tenure: 0, reportsTo: 'chioma-amakulo', linkedin: '', photo: '', email: '', askMe: 'Property valuations, credit analysis', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'dale-collier': { id: 'dale-collier', firstName: 'Dale', lastName: 'Collier', name: 'Dale Collier', initials: 'DC', nickname: 'Coordinator', title: 'Lending Coordinator', department: 'Underwriting', joined: '', tenure: 0, reportsTo: 'barry-richardson', linkedin: '', photo: '', email: '', askMe: 'Loan processing, document management', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'vikesh-tailor': { id: 'vikesh-tailor', firstName: 'Vikesh', lastName: 'Tailor', name: 'Vikesh Tailor', initials: 'VT', nickname: 'Efficient', title: 'Lending Coordinator', department: 'Underwriting', joined: '', tenure: 0, reportsTo: 'chioma-amakulo', linkedin: '', photo: '', email: '', askMe: 'Compliance checks, client communication', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+
+            // ===== SALES (10) =====
+            'michael-grant': { id: 'michael-grant', firstName: 'Michael', lastName: 'Grant', name: 'Michael Grant', initials: 'MG', nickname: 'The Driver', title: 'Head of Sales', department: 'Sales', joined: '', tenure: 0, reportsTo: 'duncan-kreeger', linkedin: '', photo: '', email: '', askMe: 'Sales strategy, key accounts', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'andy-reid': { id: 'andy-reid', firstName: 'Andy', lastName: 'Reid', name: 'Andy Reid', initials: 'AR', nickname: 'The Leader', title: 'Sales Director', department: 'Sales', joined: '', tenure: 0, reportsTo: 'michael-grant', linkedin: '', photo: '', email: '', askMe: 'Regional sales, partnerships', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'aijan-aldridge': { id: 'aijan-aldridge', firstName: 'Aijan', lastName: 'Aldridge', name: 'Aijan Aldridge', initials: 'AA', nickname: 'The Closer', title: 'Corporate Sales Director', department: 'Sales', joined: '', tenure: 0, reportsTo: 'michael-grant', linkedin: '', photo: '', email: '', askMe: 'Corporate clients, large deals', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'sophie-meller': { id: 'sophie-meller', firstName: 'Sophie', lastName: 'Meller', name: 'Sophie Meller', initials: 'SM', nickname: 'The Connector', title: 'National Account Manager - South', department: 'Sales', joined: '', tenure: 0, reportsTo: 'michael-grant', linkedin: '', photo: '', email: '', askMe: 'Southern region, client relationships', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'kristofer-day': { id: 'kristofer-day', firstName: 'Kristofer', lastName: 'Day', name: 'Kristofer Day', initials: 'KD', nickname: 'The Hunter', title: 'National Account Manager - Scotland', department: 'Sales', joined: '', tenure: 0, reportsTo: 'michael-grant', linkedin: '', photo: '', email: '', askMe: 'Scottish market, broker relationships', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'yohann-ifrah': { id: 'yohann-ifrah', firstName: 'Yohann', lastName: 'Ifrah', name: 'Yohann Ifrah', initials: 'YI', nickname: 'The Motivator', title: 'Sales Manager', department: 'Sales', joined: 'August 2020', tenure: 5, reportsTo: 'andy-reid', linkedin: '', photo: '', email: '', askMe: 'Pipeline development, performance coaching', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'charleigh-wooddeson': { id: 'charleigh-wooddeson', firstName: 'Charleigh', lastName: 'Wooddeson', name: 'Charleigh Wooddeson', initials: 'CW', nickname: 'Organizer', title: 'Sales Administrator', department: 'Sales', joined: '', tenure: 0, reportsTo: 'yohann-ifrah', linkedin: '', photo: '', email: '', askMe: 'Sales admin, CRM management', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'rebecca-bradley': { id: 'rebecca-bradley', firstName: 'Rebecca', lastName: 'Bradley', name: 'Rebecca Bradley', initials: 'RB', nickname: 'Supportive', title: 'Sales Administrator', department: 'Sales', joined: '', tenure: 0, reportsTo: 'yohann-ifrah', linkedin: '', photo: '', email: '', askMe: 'Client onboarding, sales processes', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+
+            // ===== PORTFOLIO & RECOVERIES (3) =====
+            'jack-bonner': { id: 'jack-bonner', firstName: 'Jack', lastName: 'Bonner', name: 'Jack Bonner', initials: 'JB', nickname: 'The Resolver', title: 'Head of Portfolio & Recoveries', department: 'Portfolio & Recoveries', joined: 'August 2020', tenure: 5, reportsTo: 'duncan-kreeger', linkedin: '', photo: '', email: '', askMe: 'Asset recovery, portfolio management', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'sarah-clampton': { id: 'sarah-clampton', firstName: 'Sarah', lastName: 'Clampton', name: 'Sarah Clampton', initials: 'SC', nickname: 'Experienced', title: 'Senior P&R Admin', department: 'Portfolio & Recoveries', joined: '', tenure: 0, reportsTo: 'jack-bonner', linkedin: '', photo: '', email: '', askMe: 'Complex case handling, processes', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+            'bradley-stickland': { id: 'bradley-stickland', firstName: 'Bradley', lastName: 'Stickland', name: 'Bradley Stickland', initials: 'BS', nickname: 'Eager', title: 'Junior P&R Admin', department: 'Portfolio & Recoveries', joined: '', tenure: 0, reportsTo: 'jack-bonner', linkedin: '', photo: '', email: '', askMe: 'Admin support, data tracking', skills: '', funFact: '', birthday: '', isBoard: false, isFounder: false, isHiring: false },
+
+            // ===== RISK (1) =====
+            'jason-shead': { id: 'jason-shead', firstName: 'Jason', lastName: 'Shead', name: 'Jason Shead', initials: 'JS', nickname: 'The Vigilant', title: 'Chief Risk Officer', department: 'Risk', joined: 'September 2019', tenure: 6, reportsTo: 'duncan-kreeger', linkedin: '', photo: '', email: '', askMe: 'Enterprise risk, regulatory compliance', skills: '', funFact: '', birthday: '', isBoard: true, isFounder: false, isHiring: false }
+        };
+
+        let currentPersonId = null;
+        let editingPersonId = null;
+        let zoomLevel = 100;
+        let sortAZ = true;
+        let tableSortField = 'name';
+        let tableSortDir = 'asc';
+        let selectedRows = new Set();
+
+        // ============ INITIALIZATION ============
+        function init() {
+            renderOrgChart();
+            renderTable();
+            renderDirectory();
+            updateStats();
+            populateDeptFilter();
+            populateReportsToDropdown();
+            populateManagerFilter();
+        }
+
+        // ============ VIEW SWITCHING ============
+        function switchView(view) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(view + 'View').classList.add('active');
+        }
+
+        // ============ ZOOM CONTROLS ============
+        function zoomIn() {
+            if (zoomLevel < 150) {
+                zoomLevel += 10;
+                applyZoom();
+            }
+        }
+
+        function zoomOut() {
+            if (zoomLevel > 50) {
+                zoomLevel -= 10;
+                applyZoom();
+            }
+        }
+
+        function resetZoom() {
+            zoomLevel = 100;
+            applyZoom();
+        }
+
+        function applyZoom() {
+            document.getElementById('orgChart').style.transform = `scale(${zoomLevel / 100})`;
+            document.getElementById('zoomLevel').textContent = `${zoomLevel}%`;
+        }
+
+        // ============ EXPAND/COLLAPSE ALL ============
+        function expandAll() {
+            document.querySelectorAll('.direct-reports').forEach(el => el.classList.add('visible'));
+            document.querySelectorAll('.expand-btn').forEach(btn => btn.classList.add('expanded'));
+        }
+
+        function collapseAll() {
+            document.querySelectorAll('.direct-reports').forEach(el => el.classList.remove('visible'));
+            document.querySelectorAll('.expand-btn').forEach(btn => btn.classList.remove('expanded'));
+        }
+
+        // ============ ORG CHART RENDERING ============
+        function renderOrgChart() {
+            const container = document.getElementById('orgChart');
+            const ceo = Object.values(people).find(p => !p.reportsTo && !p.isHiring);
+            if (!ceo) return;
+
+            const cSuite = Object.values(people).filter(p => p.reportsTo === ceo.id && p.isBoard);
+            const deptHeads = Object.values(people).filter(p => p.reportsTo === ceo.id && !p.isBoard);
+
+            let html = `
+                <div class="level">
+                    ${renderOrgCard(ceo, true)}
+                </div>
+                <div class="direct-reports visible" id="${ceo.id}-reports">
+                    <div class="reports-label">Direct Reports (${getDirectReports(ceo.id).length})</div>
+                    <div class="reports-grid">
+                        ${getDirectReports(ceo.id).map(p => renderReportCard(p)).join('')}
+                    </div>
+                </div>
+            `;
+
+            if (cSuite.length > 0) {
+                html += `
+                    <div class="level">
+                        <div class="level-group">
+                            <div class="level-group-header">C-Suite</div>
+                            <div class="level-group-cards">
+                                ${cSuite.map(p => renderOrgCard(p, false)).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                cSuite.forEach(p => {
+                    const reports = getDirectReports(p.id);
+                    if (reports.length > 0) {
+                        html += `
+                            <div class="direct-reports" id="${p.id}-reports">
+                                <div class="reports-label">${p.firstName}'s Team (${reports.length})</div>
+                                <div class="reports-grid">
+                                    ${reports.map(r => renderReportCard(r)).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+            }
+
+            if (deptHeads.length > 0) {
+                html += `
+                    <div class="level">
+                        <div class="level-group">
+                            <div class="level-group-header">Department Heads</div>
+                            <div class="level-group-cards">
+                                ${deptHeads.map(p => renderOrgCard(p, false)).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                deptHeads.forEach(p => {
+                    const reports = getDirectReports(p.id);
+                    if (reports.length > 0) {
+                        html += `
+                            <div class="direct-reports" id="${p.id}-reports">
+                                <div class="reports-label">${p.firstName}'s Team (${reports.length})</div>
+                                <div class="reports-grid">
+                                    ${reports.map(r => renderReportCard(r)).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+            }
+
+            // Render remaining levels (reports of reports)
+            Object.values(people).forEach(p => {
+                if (p.reportsTo && !p.isBoard && people[p.reportsTo] && !people[p.reportsTo].isBoard && people[p.reportsTo].reportsTo !== ceo.id) {
+                    const reports = getDirectReports(p.id);
+                    if (reports.length > 0) {
+                        html += `
+                            <div class="direct-reports" id="${p.id}-reports">
+                                <div class="reports-label">${p.firstName}'s Team (${reports.length})</div>
+                                <div class="reports-grid">
+                                    ${reports.map(r => renderReportCard(r)).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+            });
+
+            container.innerHTML = html;
+        }
+
+        function renderOrgCard(person, isCeo) {
+            const tenureBadge = getTenureBadge(person.tenure);
+            const hasReports = getDirectReports(person.id).length > 0;
+            const isNew = person.tenure < 1 && !person.isHiring;
+
+            return `
+                <div class="org-card ${isCeo ? 'ceo' : ''} ${person.isHiring ? 'hiring' : ''}" onclick="openProfile('${person.id}')" data-person="${person.id}">
+                    <div class="card-avatar">
+                        ${person.photo ? `<img src="${person.photo}" alt="${person.name}">` : (person.isHiring ? '?' : person.initials)}
+                        ${person.tenure > 0 && !person.isHiring ? `<span class="tenure-badge ${tenureBadge.class}">⭐${person.tenure}</span>` : ''}
+                    </div>
+                    <div class="card-name">${person.isHiring ? 'We\'re Hiring!' : person.name}</div>
+                    ${person.nickname && !person.isHiring ? `<div class="card-nickname">"${person.nickname}"</div>` : ''}
+                    <div class="card-title">${person.title}</div>
+                    <div class="card-tags">
+                        ${person.isFounder ? '<span class="tag tag-founder">Founder</span>' : ''}
+                        ${person.isBoard && !person.isFounder ? '<span class="tag tag-board">Board</span>' : ''}
+                        ${isNew ? '<span class="tag tag-new">New</span>' : ''}
+                        ${person.isHiring ? '<span class="tag tag-hiring">Open Role</span>' : ''}
+                    </div>
+                    ${hasReports ? `<button class="expand-btn" onclick="event.stopPropagation(); toggleReports('${person.id}-reports', this)">▼</button>` : ''}
+                </div>
+            `;
+        }
+
+        function renderReportCard(person) {
+            const tenureBadge = getTenureBadge(person.tenure);
+            const isNew = person.tenure < 1 && !person.isHiring;
+
+            return `
+                <div class="report-card ${person.isHiring ? 'hiring' : ''}" onclick="openProfile('${person.id}')">
+                    <div class="card-avatar">
+                        ${person.photo ? `<img src="${person.photo}" alt="${person.name}">` : (person.isHiring ? '?' : person.initials)}
+                        ${person.tenure > 0 && !person.isHiring ? `<span class="tenure-badge ${tenureBadge.class}">⭐${person.tenure}</span>` : ''}
+                    </div>
+                    <div class="card-name">${person.isHiring ? 'Hiring!' : person.name}</div>
+                    <div class="card-title">${person.title}</div>
+                    ${isNew ? '<span class="tag tag-new" style="margin-top:6px">New</span>' : ''}
+                    ${person.isHiring ? '<span class="tag tag-hiring" style="margin-top:6px">Open</span>' : ''}
+                </div>
+            `;
+        }
+
+        function getDirectReports(personId) {
+            return Object.values(people).filter(p => p.reportsTo === personId);
+        }
+
+        function getTenureBadge(tenure) {
+            if (tenure >= 5) return { class: 'gold' };
+            if (tenure >= 3) return { class: 'silver' };
+            if (tenure >= 1) return { class: 'bronze' };
+            return { class: '' };
+        }
+
+        function toggleReports(id, btn) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle('visible');
+                if (btn) btn.classList.toggle('expanded');
+            }
+        }
+
+        // ============ TIER CALCULATION ============
+        function getPersonTier(personId) {
+            const person = people[personId];
+            if (!person) return 5;
+            if (!person.reportsTo) return 1; // CEO
+
+            let tier = 1;
+            let current = person;
+            while (current.reportsTo) {
+                tier++;
+                current = people[current.reportsTo];
+                if (!current) break;
+            }
+            return Math.min(tier, 5);
+        }
+
+        function getTierLabel(tier) {
+            const labels = {
+                1: 'CEO',
+                2: 'C-Suite',
+                3: 'Manager',
+                4: 'Senior',
+                5: 'IC'
+            };
+            return labels[tier] || 'IC';
+        }
+
+        // ============ TABLE RENDERING ============
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            let peopleArr = Object.values(people);
+
+            // Add computed properties
+            peopleArr = peopleArr.map(p => ({
+                ...p,
+                tier: getPersonTier(p.id),
+                directReportsCount: getDirectReports(p.id).length,
+                statusObj: getProfileStatus(p)
+            }));
+
+            // Sort
+            peopleArr.sort((a, b) => {
+                let aVal, bVal;
+                switch (tableSortField) {
+                    case 'name': aVal = a.name; bVal = b.name; break;
+                    case 'title': aVal = a.title; bVal = b.title; break;
+                    case 'department': aVal = a.department; bVal = b.department; break;
+                    case 'tier': aVal = a.tier; bVal = b.tier; break;
+                    case 'reportsTo':
+                        aVal = a.reportsTo ? people[a.reportsTo]?.name || '' : '';
+                        bVal = b.reportsTo ? people[b.reportsTo]?.name || '' : '';
+                        break;
+                    case 'reports': aVal = a.directReportsCount; bVal = b.directReportsCount; break;
+                    case 'joined': aVal = a.joined || ''; bVal = b.joined || ''; break;
+                    case 'status': aVal = a.statusObj.percent; bVal = b.statusObj.percent; break;
+                    default: aVal = a.name; bVal = b.name;
+                }
+
+                if (typeof aVal === 'number') {
+                    return tableSortDir === 'asc' ? aVal - bVal : bVal - aVal;
+                }
+                return tableSortDir === 'asc' ?
+                    String(aVal).localeCompare(String(bVal)) :
+                    String(bVal).localeCompare(String(aVal));
+            });
+
+            // Update sort indicators
+            document.querySelectorAll('.data-table th.sortable').forEach(th => {
+                th.classList.remove('sort-asc', 'sort-desc');
+                if (th.dataset.sort === tableSortField) {
+                    th.classList.add(tableSortDir === 'asc' ? 'sort-asc' : 'sort-desc');
+                }
+            });
+
+            tbody.innerHTML = peopleArr.map(p => {
+                const status = p.statusObj;
+                const manager = p.reportsTo ? people[p.reportsTo] : null;
+                const isNew = p.tenure < 1 && !p.isHiring;
+                const completenessClass = status.percent >= 80 ? 'high' : (status.percent >= 50 ? 'medium' : 'low');
+
+                return `
+                    <tr data-id="${p.id}" data-dept="${p.department}" data-tier="${p.tier}" data-manager="${p.reportsTo || ''}" data-status="${status.complete ? 'complete' : 'incomplete'}" data-new="${isNew}" data-hiring="${p.isHiring}">
+                        <td>
+                            <input type="checkbox" class="bulk-checkbox row-checkbox" data-id="${p.id}" onchange="toggleRowSelect('${p.id}')" ${selectedRows.has(p.id) ? 'checked' : ''}>
+                        </td>
+                        <td>
+                            <div class="row-avatar" style="${p.isHiring ? 'background:var(--purple)' : ''}">
+                                ${p.photo ? `<img src="${p.photo}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">` : (p.isHiring ? '?' : p.initials)}
+                            </div>
+                        </td>
+                        <td>
+                            <strong>${p.isHiring ? '🟣 Open Position' : p.name}</strong>
+                            ${p.nickname ? `<br><small style="color:var(--tab-orange)">"${p.nickname}"</small>` : ''}
+                            ${isNew ? '<span class="tag tag-new" style="margin-left:8px">New</span>' : ''}
+                        </td>
+                        <td>${p.title}</td>
+                        <td>${p.department}</td>
+                        <td>
+                            <span class="tier-badge tier-${p.tier}" title="Tier ${p.tier}: ${getTierLabel(p.tier)}">
+                                ${p.tier}
+                            </span>
+                        </td>
+                        <td>${manager ? manager.name : '—'}</td>
+                        <td>
+                            <span class="reports-count ${p.directReportsCount > 0 ? 'has-reports' : ''}">
+                                ${p.directReportsCount > 0 ? `👥 ${p.directReportsCount}` : '—'}
+                            </span>
+                        </td>
+                        <td>${p.joined || '<span class="missing-text">Missing</span>'}</td>
+                        <td>
+                            <div class="completeness-bar">
+                                <div class="completeness-fill ${completenessClass}" style="width:${status.percent}%"></div>
+                            </div>
+                            <span style="font-size:0.75rem;font-weight:600;color:${status.percent >= 80 ? 'var(--success)' : (status.percent >= 50 ? '#F5A623' : 'var(--danger)')}">${status.percent}%</span>
+                        </td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="action-btn action-btn-edit" onclick="openEditModal('${p.id}')">Edit</button>
+                                <button class="action-btn action-btn-delete" onclick="deletePerson('${p.id}')">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function sortTable(field) {
+            if (tableSortField === field) {
+                tableSortDir = tableSortDir === 'asc' ? 'desc' : 'asc';
+            } else {
+                tableSortField = field;
+                tableSortDir = 'asc';
+            }
+            renderTable();
+            filterTable(); // Re-apply filters
+        }
+
+        function getProfileStatus(person) {
+            if (person.isHiring) return { complete: true, percent: 100 };
+            const fields = ['name', 'title', 'department', 'joined', 'linkedin', 'photo', 'email', 'askMe'];
+            const filled = fields.filter(f => person[f] && person[f].length > 0).length;
+            const percent = Math.round((filled / fields.length) * 100);
+            return { complete: percent === 100, percent };
+        }
+
+        function filterTable() {
+            const dept = document.getElementById('filterDept').value;
+            const tier = document.getElementById('filterTier')?.value || '';
+            const manager = document.getElementById('filterManager')?.value || '';
+            const status = document.getElementById('filterStatus').value;
+
+            document.querySelectorAll('#tableBody tr').forEach(row => {
+                let show = true;
+                if (dept && row.dataset.dept !== dept) show = false;
+                if (tier && row.dataset.tier !== tier) show = false;
+                if (manager && row.dataset.manager !== manager) show = false;
+                if (status === 'complete' && row.dataset.status !== 'complete') show = false;
+                if (status === 'incomplete' && row.dataset.status !== 'incomplete') show = false;
+                if (status === 'new' && row.dataset.new !== 'true') show = false;
+                if (status === 'hiring' && row.dataset.hiring !== 'true') show = false;
+                row.style.display = show ? '' : 'none';
+            });
+        }
+
+        function populateManagerFilter() {
+            const managers = Object.values(people)
+                .filter(p => getDirectReports(p.id).length > 0)
+                .sort((a, b) => a.name.localeCompare(b.name));
+
+            const select = document.getElementById('filterManager');
+            if (select) {
+                select.innerHTML = '<option value="">All Managers</option>' +
+                    managers.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+            }
+        }
+
+        // ============ BULK SELECTION ============
+        function toggleRowSelect(personId) {
+            if (selectedRows.has(personId)) {
+                selectedRows.delete(personId);
+            } else {
+                selectedRows.add(personId);
+            }
+            updateBulkActions();
+        }
+
+        function toggleSelectAll() {
+            const selectAllCheckbox = document.getElementById('selectAll');
+            const visibleRows = Array.from(document.querySelectorAll('#tableBody tr'))
+                .filter(row => row.style.display !== 'none');
+
+            if (selectAllCheckbox.checked) {
+                visibleRows.forEach(row => {
+                    selectedRows.add(row.dataset.id);
+                    const checkbox = row.querySelector('.row-checkbox');
+                    if (checkbox) checkbox.checked = true;
+                });
+            } else {
+                visibleRows.forEach(row => {
+                    selectedRows.delete(row.dataset.id);
+                    const checkbox = row.querySelector('.row-checkbox');
+                    if (checkbox) checkbox.checked = false;
+                });
+            }
+            updateBulkActions();
+        }
+
+        function updateBulkActions() {
+            const bulkActions = document.getElementById('bulkActions');
+            const selectedCount = document.getElementById('selectedCount');
+
+            if (selectedRows.size > 0) {
+                bulkActions.classList.add('visible');
+                selectedCount.textContent = selectedRows.size;
+            } else {
+                bulkActions.classList.remove('visible');
+            }
+        }
+
+        function clearSelection() {
+            selectedRows.clear();
+            document.querySelectorAll('.row-checkbox').forEach(cb => cb.checked = false);
+            document.getElementById('selectAll').checked = false;
+            updateBulkActions();
+        }
+
+        function bulkEditDept() {
+            const dept = prompt('Enter new department for selected people:');
+            if (dept) {
+                selectedRows.forEach(id => {
+                    if (people[id]) {
+                        people[id].department = dept;
+                    }
+                });
+                clearSelection();
+                renderTable();
+                populateDeptFilter();
+            }
+        }
+
+        function bulkEditManager() {
+            const managers = Object.values(people)
+                .filter(p => !p.isHiring)
+                .sort((a, b) => a.name.localeCompare(b.name));
+
+            const managerList = managers.map((m, i) => `${i + 1}. ${m.name}`).join('\n');
+            const choice = prompt(`Enter number of new manager:\n\n${managerList}`);
+
+            if (choice) {
+                const idx = parseInt(choice) - 1;
+                if (idx >= 0 && idx < managers.length) {
+                    const newManagerId = managers[idx].id;
+                    selectedRows.forEach(id => {
+                        if (people[id] && id !== newManagerId) {
+                            people[id].reportsTo = newManagerId;
+                        }
+                    });
+                    clearSelection();
+                    renderTable();
+                    renderOrgChart();
+                }
+            }
+        }
+
+        // ============ CSV EXPORT ============
+        function exportCSV() {
+            const headers = ['Name', 'Title', 'Department', 'Tier', 'Reports To', 'Direct Reports', 'Joined', 'Email', 'LinkedIn', 'Completeness'];
+            const rows = Object.values(people).map(p => {
+                const manager = p.reportsTo ? people[p.reportsTo]?.name || '' : '';
+                const tier = getPersonTier(p.id);
+                const directReports = getDirectReports(p.id).length;
+                const status = getProfileStatus(p);
+                return [
+                    p.name,
+                    p.title,
+                    p.department,
+                    tier,
+                    manager,
+                    directReports,
+                    p.joined || '',
+                    p.email || '',
+                    p.linkedin || '',
+                    status.percent + '%'
+                ].map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',');
+            });
+
+            const csv = [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'TAB-Org-Chart-Export.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function highlightMissing() {
+            document.querySelectorAll('#tableBody tr').forEach(row => {
+                row.style.background = row.dataset.status === 'incomplete' ? 'rgba(220, 53, 69, 0.05)' : '';
+            });
+        }
+
+        // ============ DIRECTORY RENDERING ============
+        function renderDirectory() {
+            const grid = document.getElementById('directoryGrid');
+            let peopleArr = Object.values(people).filter(p => !p.isHiring);
+
+            if (sortAZ) {
+                peopleArr.sort((a, b) => a.name.localeCompare(b.name));
+            } else {
+                peopleArr.sort((a, b) => b.tenure - a.tenure);
+            }
+
+            grid.innerHTML = peopleArr.map(p => {
+                const tenureBadge = getTenureBadge(p.tenure);
+                const isNew = p.tenure < 1;
+
+                return `
+                    <div class="directory-card" onclick="openProfile('${p.id}')">
+                        <div class="card-avatar">
+                            ${p.photo ? `<img src="${p.photo}" alt="${p.name}">` : p.initials}
+                            ${p.tenure > 0 ? `<span class="tenure-badge ${tenureBadge.class}">⭐${p.tenure}</span>` : ''}
+                        </div>
+                        <div class="directory-card-info">
+                            <div class="card-name">${p.name}</div>
+                            ${p.nickname ? `<div class="card-nickname">"${p.nickname}"</div>` : ''}
+                            <div class="card-title">${p.title}</div>
+                            <div class="card-dept">${p.department}</div>
+                            ${isNew ? '<span class="tag tag-new" style="margin-top:8px">New Joiner</span>' : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterDirectory() {
+            const dept = document.getElementById('filterDeptDir').value;
+            document.querySelectorAll('.directory-card').forEach(card => {
+                const personId = card.getAttribute('onclick').match(/'([^']+)'/)[1];
+                const person = people[personId];
+                card.style.display = (!dept || person.department === dept) ? '' : 'none';
+            });
+        }
+
+        function toggleSort() {
+            sortAZ = !sortAZ;
+            document.getElementById('sortBtn').textContent = sortAZ ? '🔤 A-Z' : '⭐ Tenure';
+            renderDirectory();
+        }
+
+        // ============ STATS ============
+        function updateStats() {
+            const peopleArr = Object.values(people).filter(p => !p.isHiring);
+            const hiringArr = Object.values(people).filter(p => p.isHiring);
+            const depts = [...new Set(peopleArr.map(p => p.department))];
+            const tenures = peopleArr.map(p => p.tenure).filter(t => t > 0);
+            const avgTenure = tenures.length > 0 ? (tenures.reduce((a, b) => a + b, 0) / tenures.length).toFixed(1) : 0;
+            const newJoiners = peopleArr.filter(p => p.tenure < 1).length;
+
+            document.getElementById('totalCount').textContent = peopleArr.length;
+            document.getElementById('deptCount').textContent = depts.length;
+            document.getElementById('avgTenure').textContent = avgTenure;
+            document.getElementById('newJoiners').textContent = newJoiners;
+            document.getElementById('openRoles').textContent = hiringArr.length;
+        }
+
+        function populateDeptFilter() {
+            const depts = [...new Set(Object.values(people).map(p => p.department))].sort();
+            const options = '<option value="">All Departments</option>' + depts.map(d => `<option value="${d}">${d}</option>`).join('');
+            document.getElementById('filterDept').innerHTML = options;
+            document.getElementById('filterDeptDir').innerHTML = options;
+        }
+
+        function populateReportsToDropdown() {
+            const select = document.getElementById('formReportsTo');
+            const peopleArr = Object.values(people).filter(p => !p.isHiring).sort((a, b) => a.name.localeCompare(b.name));
+            select.innerHTML = '<option value="">None (Top Level)</option>' +
+                peopleArr.map(p => `<option value="${p.id}">${p.name} - ${p.title}</option>`).join('');
+        }
+
+        // ============ PROFILE PANEL ============
+        function openProfile(personId) {
+            const person = people[personId];
+            if (!person) return;
+
+            currentPersonId = personId;
+
+            document.getElementById('profileAvatar').innerHTML = person.photo ?
+                `<img src="${person.photo}" alt="${person.name}">` : (person.isHiring ? '?' : person.initials);
+            document.getElementById('profileName').textContent = person.isHiring ? 'Open Position' : person.name;
+            document.getElementById('profileNickname').textContent = person.nickname ? `"${person.nickname}"` : '';
+            document.getElementById('profileTitle').textContent = person.title;
+            document.getElementById('profileDept').textContent = person.department;
+            document.getElementById('profileJoined').textContent = person.joined || 'Not specified';
+            document.getElementById('profileTenure').textContent = person.tenure > 0 ? `${person.tenure} years` : (person.isHiring ? 'Open role' : 'New joiner');
+            document.getElementById('profileReports').textContent = `${getDirectReports(personId).length} people`;
+            document.getElementById('profileEmail').textContent = person.email || '—';
+            document.getElementById('profileAskMe').textContent = person.askMe || 'Not specified';
+
+            // Fun fact
+            if (person.funFact) {
+                document.getElementById('profileFunFactRow').style.display = 'flex';
+                document.getElementById('profileFunFact').textContent = person.funFact;
+            } else {
+                document.getElementById('profileFunFactRow').style.display = 'none';
+            }
+
+            // Skills
+            if (person.skills) {
+                document.getElementById('profileSkillsRow').style.display = 'flex';
+                document.getElementById('profileSkills').textContent = person.skills;
+            } else {
+                document.getElementById('profileSkillsRow').style.display = 'none';
+            }
+
+            document.getElementById('profileLinkedIn').href = person.linkedin || '#';
+            document.getElementById('profileLinkedIn').style.opacity = person.linkedin ? '1' : '0.5';
+
+            buildOrgChain(personId);
+
+            document.getElementById('profilePanel').classList.add('open');
+            document.getElementById('overlay').classList.add('visible');
+        }
+
+        function closeProfile() {
+            document.getElementById('profilePanel').classList.remove('open');
+            document.getElementById('overlay').classList.remove('visible');
+            currentPersonId = null;
+        }
+
+        function buildOrgChain(personId) {
+            const chain = [];
+            let currentId = personId;
+
+            while (currentId) {
+                chain.unshift(currentId);
+                currentId = people[currentId]?.reportsTo;
+            }
+
+            const chainEl = document.getElementById('orgChain');
+            chainEl.innerHTML = chain.map((id, index) => {
+                const p = people[id];
+                const isCurrent = id === personId;
+                return `
+                    <div class="chain-item ${isCurrent ? 'current' : ''}" onclick="openProfile('${id}')">
+                        <div class="chain-avatar">${p.initials}</div>
+                        <div class="chain-info">
+                            <div class="chain-name">${p.name}</div>
+                            <div class="chain-title">${p.title}</div>
+                        </div>
+                        ${index < chain.length - 1 ? '<div class="chain-arrow">↓</div>' : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function editCurrentPerson() {
+            if (currentPersonId) {
+                closeProfile();
+                openEditModal(currentPersonId);
+            }
+        }
+
+        // ============ ADD/EDIT MODAL ============
+        function openAddModal(isHiring = false) {
+            editingPersonId = null;
+            document.getElementById('modalTitle').textContent = isHiring ? 'Add Open Position' : 'Add New Person';
+            clearForm();
+            if (isHiring) {
+                document.getElementById('formHiring').value = 'yes';
+                document.getElementById('formFirstName').value = 'Open';
+                document.getElementById('formLastName').value = 'Position';
+            }
+            populateReportsToDropdown();
+            document.getElementById('personModal').classList.add('open');
+        }
+
+        function openEditModal(personId) {
+            editingPersonId = personId;
+            const person = people[personId];
+
+            document.getElementById('modalTitle').textContent = 'Edit Person';
+            document.getElementById('formFirstName').value = person.firstName;
+            document.getElementById('formLastName').value = person.lastName;
+            document.getElementById('formTitle').value = person.title;
+            document.getElementById('formDept').value = person.department;
+            document.getElementById('formReportsTo').value = person.reportsTo || '';
+            document.getElementById('formJoined').value = person.joined || '';
+            document.getElementById('formNickname').value = person.nickname || '';
+            document.getElementById('formEmail').value = person.email || '';
+            document.getElementById('formLinkedIn').value = person.linkedin || '';
+            document.getElementById('formPhoto').value = person.photo || '';
+            document.getElementById('formAskMe').value = person.askMe || '';
+            document.getElementById('formSkills').value = person.skills || '';
+            document.getElementById('formFunFact').value = person.funFact || '';
+            document.getElementById('formBirthday').value = person.birthday || '';
+            document.getElementById('formBoard').value = person.isBoard ? 'yes' : 'no';
+            document.getElementById('formFounder').value = person.isFounder ? 'yes' : 'no';
+            document.getElementById('formHiring').value = person.isHiring ? 'yes' : 'no';
+
+            populateReportsToDropdown();
+            document.getElementById('personModal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('personModal').classList.remove('open');
+            editingPersonId = null;
+        }
+
+        function clearForm() {
+            ['formFirstName', 'formLastName', 'formTitle', 'formJoined', 'formNickname', 'formEmail', 'formLinkedIn', 'formPhoto', 'formAskMe', 'formSkills', 'formFunFact', 'formBirthday', 'formAnniversary'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            document.getElementById('formDept').value = 'Executive';
+            document.getElementById('formReportsTo').value = '';
+            document.getElementById('formBoard').value = 'no';
+            document.getElementById('formFounder').value = 'no';
+            document.getElementById('formHiring').value = 'no';
+        }
+
+        function savePerson() {
+            const firstName = document.getElementById('formFirstName').value.trim();
+            const lastName = document.getElementById('formLastName').value.trim();
+
+            if (!firstName || !lastName) {
+                alert('First and Last name are required');
+                return;
+            }
+
+            const name = `${firstName} ${lastName}`;
+            const id = editingPersonId || name.toLowerCase().replace(/\s+/g, '-');
+            const initials = firstName[0] + lastName[0];
+
+            let tenure = 0;
+            const joined = document.getElementById('formJoined').value;
+            if (joined) {
+                const yearMatch = joined.match(/\d{4}/);
+                if (yearMatch) {
+                    tenure = new Date().getFullYear() - parseInt(yearMatch[0]);
+                }
+            }
+
+            people[id] = {
+                id,
+                firstName,
+                lastName,
+                name,
+                initials,
+                nickname: document.getElementById('formNickname').value.trim(),
+                title: document.getElementById('formTitle').value.trim(),
+                department: document.getElementById('formDept').value,
+                joined,
+                tenure,
+                reportsTo: document.getElementById('formReportsTo').value || null,
+                email: document.getElementById('formEmail').value.trim(),
+                linkedin: document.getElementById('formLinkedIn').value.trim(),
+                photo: document.getElementById('formPhoto').value.trim(),
+                askMe: document.getElementById('formAskMe').value.trim(),
+                skills: document.getElementById('formSkills').value.trim(),
+                funFact: document.getElementById('formFunFact').value.trim(),
+                birthday: document.getElementById('formBirthday').value.trim(),
+                isBoard: document.getElementById('formBoard').value === 'yes',
+                isFounder: document.getElementById('formFounder').value === 'yes',
+                isHiring: document.getElementById('formHiring').value === 'yes'
+            };
+
+            closeModal();
+            renderOrgChart();
+            renderTable();
+            renderDirectory();
+            updateStats();
+            populateDeptFilter();
+        }
+
+        function deletePerson(personId) {
+            if (confirm(`Are you sure you want to delete ${people[personId].name}?`)) {
+                const deletedPerson = people[personId];
+                Object.values(people).forEach(p => {
+                    if (p.reportsTo === personId) {
+                        p.reportsTo = deletedPerson.reportsTo;
+                    }
+                });
+
+                delete people[personId];
+                renderOrgChart();
+                renderTable();
+                renderDirectory();
+                updateStats();
+            }
+        }
+
+        // ============ IMPORT/EXPORT ============
+        function exportData() {
+            const data = JSON.stringify(people, null, 2);
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'tab-org-chart-data.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    people = imported;
+                    renderOrgChart();
+                    renderTable();
+                    renderDirectory();
+                    updateStats();
+                    populateDeptFilter();
+                    alert('Data imported successfully!');
+                } catch (err) {
+                    alert('Error importing data: ' + err.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // ============ SEARCH ============
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const term = e.target.value.toLowerCase();
+
+            document.querySelectorAll('.org-card, .report-card').forEach(card => {
+                const name = card.querySelector('.card-name')?.textContent.toLowerCase() || '';
+                const title = card.querySelector('.card-title')?.textContent.toLowerCase() || '';
+                const match = name.includes(term) || title.includes(term);
+                card.style.opacity = term && !match ? '0.15' : '1';
+            });
+
+            document.querySelectorAll('#tableBody tr').forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = term && !text.includes(term) ? 'none' : '';
+            });
+
+            document.querySelectorAll('.directory-card').forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = term && !text.includes(term) ? 'none' : '';
+            });
+        });
+
+        // ============ KEYBOARD SHORTCUTS ============
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeProfile();
+                closeModal();
+            }
+        });
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
